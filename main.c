@@ -3,23 +3,27 @@
 
 #include <stdio.h>
 
-int  main() 
+int prime(int n)
 {
-    int a,c,l_n;
-    int r_n=0;
-    printf("enter the number:");
-    scanf("%d",&a);
-    c=a;
-    while(a!=0)
-        {
-          l_n=a%10;
-            r_n=(r_n*10)+l_n;
-            a/=10;
-        }
-    if(c==r_n)
-    {
-        printf("palindrome");
+int i;
+if(n<=1)
+    return 0;
+for(i=2;i<=n/i;i++)
+{
+ if(n%i==0)
+     return 0;
     }
+    return 1;
+}
+
+void main()
+{
+    int key,res;
+    printf("enter the numeric key:");
+    scanf("%d",&key);
+    res=prime(key);
+    if(res==1)
+        printf("%d is a prime number(valid key)",key);
     else
-        printf("not palindrome");
+        printf("%d is not a prime number(invalid key )",key);
 }
