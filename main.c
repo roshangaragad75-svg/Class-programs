@@ -3,30 +3,49 @@
 
 #include <stdio.h>
 
-struct Student {
-    char name[50];
-    int roll;
-    float marks;
-};
-
-int main(void) {
-    struct Student students[3] = {
-        {"Aarav", 101, 88.5f},
-        {"Meera", 102, 94.0f},
-        {"Rohan", 103, 79.5f}
-    };
-
-    int top_index = 0;
-    for (int i = 1; i < 3; i++) {
-        if (students[i].marks > students[top_index].marks) {
-            top_index = i;
-        }
+int count_lines(const char *filename) {
+    FILE *file = fopen(filename, "r");
+    if (!file) {
+        return -1;
     }
 
-    printf("Topper: %s (Roll %d) with %.1f marks\n",
-           students[top_index].name,
-           students[top_index].roll,
-           students[top_index].marks);
+    int lines = 0;
+    int ch;
+    int last_char = '\n';
 
+    while ((ch = fgetc(file)) != EOF) {
+        if (ch == '\n') {
+            lines++;
+        }
+        last_char = ch;
+    }
+
+    if (last_char != '\n') {
+        lines++;
+    }
+
+    fclose(file);
+    return lines;
+}
+
+int main(void) {
+    // 1. Create a sample file so the program runs standalone
+    FILE *file = fopen("sample.txt", "w");
+    if (!file) {
+        perror("Failed to create file");
+        return 1;
+    }
+    fprintf(file, "Line 1\nLine 2\nLine 3");
+    fclose(file);
+
+    // 2. Count and print the lines
+    int total_lines = count_lines("sample.txt");
+    if (total_lines < 0) {
+        perror("Failed to read file");
+        return 1;
+    }
+
+    printf("Total lines: %d\n", total_lines);
     return 0;
 }
+
